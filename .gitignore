@@ -1,0 +1,21 @@
+# C++ 编译产物 (Windows 必用)
+*.o
+*.obj
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# 编译输出目录
+build/
+out/
+cmake-build-*/
+
+# VS Code 编辑器配置
+.vscode/
+
+# Windows 系统垃圾文件
+Thumbs.db
+.DS_Store

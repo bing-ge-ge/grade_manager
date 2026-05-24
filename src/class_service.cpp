@@ -1,0 +1,104 @@
+#include "class_service.h"
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<sstream>
+
+static std::string double_to_str(double num);
+
+std::string ClassService::pad(const std::string& s, int width) {
+    int len = 0;
+
+    for (int i = 0; i < s.size();) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        if (c >= 0xF0) {       // 4字节字符
+            len += 2;
+            i += 4;
+        } else if (c >= 0xE0) { // 3字节 UTF-8 中文
+            len += 2;
+            i += 3;
+        } else if (c >= 0xC0) { // 2字节
+            len += 2;
+            i += 2;
+        } else {                // 英文/数字 1字节
+            len += 1;
+            i += 1;
+        }
+    }
+
+
+    int pad_spaces = width - len;
+    if (pad_spaces < 0) {
+        pad_spaces = 0;
+    }
+    return s + std::string(pad_spaces, ' ');
+}
+// 打印表头
+void ClassService::print_header() {
+    std::cout << pad("学号", 12)
+        << pad("姓名", 12)
+        << pad("语文", 12)
+        << pad("数学", 12)
+        << pad("英语", 12) << std::endl;
+}
+
+void ClassService::print_one_students(const Student& stu) {
+    Score s = stu.get_score();
+    std::string id = std::to_string(stu.get_id());
+    std::string name = stu.get_name();
+    std::string chinese = double_to_str(s.get_chinese());
+    std::string math = double_to_str(s.get_math());
+    std::string english = double_to_str(s.get_english());
+
+    std::cout << pad(id, 12)
+        << pad(name, 12)
+        << pad(chinese, 12)
+        << pad(math, 12)
+        << pad(english, 12) << std::endl;    
+}
+
+void ClassService::print_all_students(const ClassGroup& cls) {
+    std::cout << std::string(25, '=') << " 学生成绩 " << std::string(25, '=') << std::endl;
+    
+    ClassService::print_header();
+    std::cout <<std::string(60,'-') << std::endl;
+    for (const auto& s : cls.get_students()) {
+        ClassService::print_one_students(s);
+    }
+    std::cout <<std::string(60,'-') << std::endl;
+}
+
+// 工具函数实现
+// double 类型转 string 类型 保留2位小数
+std::string double_to_str(double num) {
+    std::ostringstream oss;
+    oss << std::fixed << std::setprecision(2) << num;
+    return oss.str();
+}
+
+
+Student ClassService::input_student_info(ClassGroup& cls) {
+    int id;
+    std::string name;
+    double chinese = 0.0, math = 0.0, english = 0.0;
+
+    std::cout << "请输入学号：";
+    std::cin >> id;
+
+    std::cout << "请输入姓名：";
+    std::cin >> name;
+
+    std::cout << "请输入语文成绩：";
+    std::cin >> chinese;
+
+    std::cout << "请输入数学成绩：";
+    std::cin >> math;
+
+    std::cout << "请输入英语成绩：";
+    std::cin >> english;
+
+    Student stu = { id,name,Score(chinese,math,english) };
+    cls.add_student(stu);       // 录入学生信息，同步添加到班级中
+
+    return stu;
+}

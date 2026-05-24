@@ -1,0 +1,14 @@
+// ===================== 应用层（DDD：应用服务，协调业务）=====================
+#pragma once
+#include "class_group.h"
+class ClassService {
+public:
+    // 打印成绩信息
+    static std::string pad(const std::string& s, int width);
+    static void print_header();
+    static void print_one_students(const Student& stu);
+    static void print_all_students(const ClassGroup& cls);
+
+    // 录入学生成绩信息
+    static Student input_student_info(ClassGroup& cls);
+};

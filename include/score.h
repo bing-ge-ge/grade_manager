@@ -1,0 +1,20 @@
+#pragma once
+
+// ===================== 领域层（DDD核心：业务实体/值对象）=====================
+
+class Score {
+public:
+    
+    double chinese;    // 语文成绩
+    double math;       // 数学成绩
+    double english;     // 英语成绩
+
+    Score(double c, double m, double e);
+    
+    double get_chinese() const;
+    double get_math() const;
+    double get_english() const;
+
+    double get_total() const;
+    double get_avg() const;
+};
