@@ -22,9 +22,10 @@ int main() {
             return 0;
         case 1:
             ClassService::input_student_info(class1);
+            break;
         case 9:
             ClassService::print_all_students(class1);
-
+            break;
         default:
             std::cout << "操作数无效！" << std::endl;
             break;
