@@ -1,5 +1,5 @@
 #include<iostream>
-#include "student.h"
+#include "../include/student.h"
 
 Student::Student(int id, std::string name, Score score)
     :id(id), name(name), score(score) {

@@ -1,4 +1,4 @@
-#include "class_group.h"
+#include "../include/class_group.h"
 
 void ClassGroup::add_student(const Student& student) {
     students.push_back(student);

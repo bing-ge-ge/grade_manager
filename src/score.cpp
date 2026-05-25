@@ -1,4 +1,4 @@
-#include "score.h"
+#include "../include/score.h"
 
 Score::Score(double c, double m, double e):chinese(c),math(m),english(e){}
 
