@@ -1,7 +1,7 @@
 // 班级聚合根（DDD：聚合根，管理学生集合）
 #pragma once
 #include<vector>
-#include "student.h"
+#include "../include/student.h"
 
 class ClassGroup {
 private:

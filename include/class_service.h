@@ -1,6 +1,6 @@
 // ===================== 应用层（DDD：应用服务，协调业务）=====================
 #pragma once
-#include "class_group.h"
+#include "../include/class_group.h"
 class ClassService {
 public:
     // 打印成绩信息

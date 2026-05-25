@@ -1,7 +1,7 @@
 #pragma once
 #include<string>
 
-#include "score.h"
+#include "../include/score.h"
 
 class Student {
 private:
