@@ -12,5 +12,6 @@ public:
 
     const std::vector<Student>& get_students() const;
 
-    
+    // 清空班级内学生
+    void clear_all();
 };

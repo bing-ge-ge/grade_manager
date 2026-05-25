@@ -1,6 +1,7 @@
 #include "../include/score.h"
 
-Score::Score(double c, double m, double e):chinese(c),math(m),english(e){}
+Score::Score(double c, double m, double e) :chinese(c), math(m), english(e) {}
+Score::Score():Score(0.0,0.0,0.0){}
 
 double Score::get_chinese() const {
     return chinese;

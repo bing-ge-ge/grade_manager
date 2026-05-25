@@ -4,6 +4,7 @@
 Student::Student(int id, std::string name, Score score)
     :id(id), name(name), score(score) {
 }
+Student::Student():Student(0,"",Score()){}
 
 int Student::get_id() const {
     return id;

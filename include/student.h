@@ -12,6 +12,7 @@ private:
 public:
     // constructor
     Student(int id, std::string name, Score score);
+    Student();
 
     int get_id() const;
     std::string get_name() const;

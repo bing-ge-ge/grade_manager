@@ -10,7 +10,8 @@ public:
     double english;     // 英语成绩
 
     Score(double c, double m, double e);
-    
+    Score();
+
     double get_chinese() const;
     double get_math() const;
     double get_english() const;
