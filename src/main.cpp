@@ -1,20 +1,35 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include<cstdlib>
 
 #include "../include/class_service.h"
 
 void show_menu();
+void pause();
 
 // ===================== 基础设施层 + 表示层（主函数）=====================
 int main() {
+    
     // 1. 创建班级对象（聚合根）
     ClassGroup class1;
 
     while (true) {
+        system("cls");      // 清屏
         show_menu();
+
         int choice = 0;
-        std::cin >> choice;
+        while (!(std::cin >> choice)) {
+            // 输入错误先提示
+            std::cin.clear();
+            std::cin.ignore(1024, '\n');
+
+            std::cout << "\n输入无效！请输入数字选项！";
+            pause();
+
+            system("cls");      // 清屏
+            show_menu();
+        }
 
         switch (choice) {
         case 0:
@@ -22,12 +37,15 @@ int main() {
             return 0;
         case 1:
             ClassService::input_student_info(class1);
+            pause();
             break;
         case 9:
             ClassService::print_all_students(class1);
+            pause();
             break;
         default:
             std::cout << "操作数无效！" << std::endl;
+            pause();
             break;
         }
 
@@ -46,4 +64,10 @@ void show_menu() {
     std::cout << "0. 退出程序" << std::endl;
     std::cout << std::string(60, '=') << std::endl;
     std::cout << "请输入操作数字：";
+}
+
+void pause() {
+    std::cout << "\n按任意键继续……" << std::endl;
+    std::cin.ignore(1024, '\n');
+    std::cin.get();
 }
