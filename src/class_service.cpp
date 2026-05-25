@@ -83,19 +83,36 @@ Student ClassService::input_student_info(ClassGroup& cls) {
     double chinese = 0.0, math = 0.0, english = 0.0;
 
     std::cout << "请输入学号：";
-    std::cin >> id;
+    while (!(std::cin >> id)) {
+        std::cin.clear();       // 清除错误的状态标记
+        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
+        std::cout << "输入无效，请输入数字学号：";
+    }
 
     std::cout << "请输入姓名：";
-    std::cin >> name;
+    std::cin.ignore();
+    std::getline(std::cin, name);
 
     std::cout << "请输入语文成绩：";
-    std::cin >> chinese;
+    while (!(std::cin >> chinese)) {
+        std::cin.clear();       // 清除错误的状态标记
+        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
+        std::cout << "输入无效，请输入数字成绩：";
+    }
 
     std::cout << "请输入数学成绩：";
-    std::cin >> math;
+    while (!(std::cin >> math)) {
+        std::cin.clear();       // 清除错误的状态标记
+        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
+        std::cout << "输入无效，请输入数字成绩：";
+    }
 
     std::cout << "请输入英语成绩：";
-    std::cin >> english;
+    while (!(std::cin >> english)) {
+        std::cin.clear();       // 清除错误的状态标记
+        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
+        std::cout << "输入无效，请输入数字成绩：";
+    }
 
     Student stu = { id,name,Score(chinese,math,english) };
     cls.add_student(stu);       // 录入学生信息，同步添加到班级中
