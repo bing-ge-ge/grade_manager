@@ -4,6 +4,7 @@
 #include<cstdlib>
 
 #include "../include/class_service.h"
+#include "../include/file_service.h"
 
 void show_menu();
 void pause();
@@ -13,6 +14,8 @@ int main() {
     
     // 1. 创建班级对象（聚合根）
     ClassGroup class1;
+    std::string filename = "group.txt";
+    FileService::load_from_file(class1, filename);
 
     while (true) {
         system("cls");      // 清屏
@@ -24,7 +27,7 @@ int main() {
             std::cin.clear();
             std::cin.ignore(1024, '\n');
 
-            std::cout << "\n输入无效！请输入数字选项！";
+            std::cout << "\n输入无效,请输入数字选项!";
             pause();
 
             system("cls");      // 清屏
@@ -33,6 +36,7 @@ int main() {
 
         switch (choice) {
         case 0:
+            FileService::save_to_file(class1, filename);
             std::cout << "程序退出！" << std::endl;
             return 0;
         case 1:
