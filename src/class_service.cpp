@@ -77,7 +77,7 @@ std::string double_to_str(double num) {
 }
 
 
-Student ClassService::input_student_info(ClassGroup& cls) {
+bool ClassService::input_student_info(ClassGroup& cls) {
     int id;
     std::string name;
     double chinese = 0.0, math = 0.0, english = 0.0;
@@ -117,5 +117,5 @@ Student ClassService::input_student_info(ClassGroup& cls) {
     Student stu = { id,name,Score(chinese,math,english) };
     cls.add_student(stu);       // 录入学生信息，同步添加到班级中
 
-    return stu;
+    return true;
 }

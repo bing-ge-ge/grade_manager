@@ -10,5 +10,8 @@ public:
     static void print_all_students(const ClassGroup& cls);
 
     // 录入学生成绩信息
-    static Student input_student_info(ClassGroup& cls);
+    static bool input_student_info(ClassGroup& cls);
+
+    // Delete student information by student ID
+    
 };

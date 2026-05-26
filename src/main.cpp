@@ -40,9 +40,14 @@ int main() {
             std::cout << "程序退出！" << std::endl;
             return 0;
         case 1:
-            ClassService::input_student_info(class1);
+            bool ok = ClassService::input_student_info(class1);
+            if (ok) {
+                std::cout << "Student added successfully." << std::endl;
+            }
             pause();
             break;
+        case 2:
+            
         case 9:
             ClassService::print_all_students(class1);
             pause();
@@ -63,6 +68,7 @@ int main() {
 void show_menu() {
     std::cout << std::string(21, '=') << " 学生成绩管理系统 " << std::string(21, '=') << std::endl;
     std::cout << "1. 录入学生信息" << std::endl;
+    std::cout << "2. 删除学生信息（根据学号）" << std::endl;
 
     std::cout << "9. 显示所有学生成绩" << std::endl;
     std::cout << "0. 退出程序" << std::endl;
