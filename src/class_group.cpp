@@ -30,3 +30,14 @@ int ClassGroup::find_student_info(int student_id) const {
     }
     return -1;          // no find
 }
+
+bool ClassGroup::update_student_score(int index, double chinese, double math, double english) {
+    if (index<0 || index>students.size()) {
+        return false;
+    }
+    students[index].set_chinese(chinese);
+    students[index].set_math(math);
+    students[index].set_english(english);
+
+    return true;
+}

@@ -17,4 +17,7 @@ public:
 
     // Find student information by student ID
     static void query_student_info(ClassGroup& cls);
+
+    // Modify student score by student ID
+    static void modify_student_score(ClassGroup& cls);
 };

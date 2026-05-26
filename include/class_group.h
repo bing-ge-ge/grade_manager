@@ -20,4 +20,7 @@ public:
 
     // Find student information by student ID
     int find_student_info(int student_id) const;
+
+    // Update student score by student ID
+    bool update_student_score(int index, double chinese, double math, double english);
 };

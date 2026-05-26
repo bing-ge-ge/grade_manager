@@ -169,3 +169,57 @@ void ClassService::query_student_info(ClassGroup& cls) {
         print_one_students(stu);
     }
 }
+
+void ClassService::modify_student_score(ClassGroup& cls) {
+    if (cls.get_students().empty()) {
+        std::cout << "暂无学生数据！" << std::endl;
+        return;
+    }
+
+    int modify_id;
+    std::cout << "Pleae enter student ID to modify the score:";
+    while (!(std::cin >> modify_id)) {
+        std::cin.clear();       // 清除错误的状态标记
+        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
+        std::cout << "输入无效，请输入数字学号：";
+    }
+
+    // Finds the student index by calling find_student_info.
+    int index = cls.find_student_info(modify_id);
+    if (index == -1) {
+        std::cout << "Student not found" << std::endl;
+        return;
+    }
+
+    double cn, math, eng;
+    std::cout << "Please enter the new Chinese score: ";
+    while (!(std::cin >> cn)) {
+        std::cin.clear();       // 清除错误的状态标记
+        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
+        std::cout << "Invalid input, please enter a number: ";
+    }
+
+    std::cout << "Please enter the new math score: ";
+    while (!(std::cin >> math)) {
+        std::cin.clear();       // 清除错误的状态标记
+        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
+        std::cout << "invalid inout, please enter a number: ";
+    }
+
+    std::cout << "Please enter the new english score: ";
+    while (!(std::cin >> eng)) {
+        std::cin.clear();       // 清除错误的状态标记
+        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
+        std::cout << "Invalid input, please enter a number: ";
+    }
+
+    bool ok = cls.update_student_score(index, cn, math, eng);
+
+    if (ok) {
+        std::cout << "Score update succeeded." << std::endl;
+    }
+    else {
+        std::cout << "Score update failded." << std::endl;
+    }
+
+}
