@@ -20,4 +20,8 @@ public:
 
     // Modify student score by student ID
     static void modify_student_score(ClassGroup& cls);
+private:
+    // Utility function: Safely read a numeric values with input validation
+    static double read_double_safely(const std::string& prompt);
+    static int read_int_safely(const std::string& prompt);
 };

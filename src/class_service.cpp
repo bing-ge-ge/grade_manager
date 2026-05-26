@@ -78,41 +78,16 @@ std::string double_to_str(double num) {
 
 
 void ClassService::input_student_info(ClassGroup& cls) {
-    int id;
+    int id = read_int_safely("Pleae enter student ID:");
+
     std::string name;
-    double chinese = 0.0, math = 0.0, english = 0.0;
-
-    std::cout << "请输入学号：";
-    while (!(std::cin >> id)) {
-        std::cin.clear();       // 清除错误的状态标记
-        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
-        std::cout << "输入无效，请输入数字学号：";
-    }
-
-    std::cout << "请输入姓名：";
+    std::cout << "Please enter student name: ";
     std::cin.ignore();
     std::getline(std::cin, name);
 
-    std::cout << "请输入语文成绩：";
-    while (!(std::cin >> chinese)) {
-        std::cin.clear();       // 清除错误的状态标记
-        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
-        std::cout << "输入无效，请输入数字成绩：";
-    }
-
-    std::cout << "请输入数学成绩：";
-    while (!(std::cin >> math)) {
-        std::cin.clear();       // 清除错误的状态标记
-        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
-        std::cout << "输入无效，请输入数字成绩：";
-    }
-
-    std::cout << "请输入英语成绩：";
-    while (!(std::cin >> english)) {
-        std::cin.clear();       // 清除错误的状态标记
-        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
-        std::cout << "输入无效，请输入数字成绩：";
-    }
+    double chinese = read_double_safely("Please enter the chinese score: ");
+    double math = read_double_safely("Please enter the math score: ");
+    double english = read_double_safely("Please enter the english score: ");
 
     Student stu = { id,name,Score(chinese,math,english) };
     cls.add_student(stu);       // 录入学生信息，同步添加到班级中
@@ -126,13 +101,7 @@ void ClassService::remove_student_info(ClassGroup& cls) {
         return;
     }
 
-    int del_id;
-    std::cout << "请输入要删除学生的学号：";
-    while (!(std::cin >> del_id)) {
-        std::cin.clear();       // 清除错误的状态标记
-        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
-        std::cout << "输入无效，请输入数字学号：";
-    }
+    int del_id = read_int_safely("Pleae enter student ID to delete the score:");
 
     bool ret = cls.delete_student_info(del_id);
 
@@ -150,13 +119,7 @@ void ClassService::query_student_info(ClassGroup& cls) {
         return;
     }
 
-    int query_id;
-    std::cout << "请输入要查询学生的学号：";
-    while (!(std::cin >> query_id)) {
-        std::cin.clear();       // 清除错误的状态标记
-        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
-        std::cout << "输入无效，请输入数字学号：";
-    }
+    int query_id = read_int_safely("Pleae enter student ID to find the score:");
 
     int index = cls.find_student_info(query_id);
 
@@ -176,13 +139,7 @@ void ClassService::modify_student_score(ClassGroup& cls) {
         return;
     }
 
-    int modify_id;
-    std::cout << "Pleae enter student ID to modify the score:";
-    while (!(std::cin >> modify_id)) {
-        std::cin.clear();       // 清除错误的状态标记
-        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
-        std::cout << "输入无效，请输入数字学号：";
-    }
+    int modify_id = read_int_safely("Pleae enter student ID to modify the score:");
 
     // Finds the student index by calling find_student_info.
     int index = cls.find_student_info(modify_id);
@@ -191,29 +148,11 @@ void ClassService::modify_student_score(ClassGroup& cls) {
         return;
     }
 
-    double cn, math, eng;
-    std::cout << "Please enter the new Chinese score: ";
-    while (!(std::cin >> cn)) {
-        std::cin.clear();       // 清除错误的状态标记
-        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
-        std::cout << "Invalid input, please enter a number: ";
-    }
+    double chinese = read_double_safely("Please enter the new chinese score: ");
+    double math = read_double_safely("Please enter the new math score: ");
+    double english = read_double_safely("Please enter the new english score: ");
 
-    std::cout << "Please enter the new math score: ";
-    while (!(std::cin >> math)) {
-        std::cin.clear();       // 清除错误的状态标记
-        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
-        std::cout << "invalid inout, please enter a number: ";
-    }
-
-    std::cout << "Please enter the new english score: ";
-    while (!(std::cin >> eng)) {
-        std::cin.clear();       // 清除错误的状态标记
-        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
-        std::cout << "Invalid input, please enter a number: ";
-    }
-
-    bool ok = cls.update_student_score(index, cn, math, eng);
+    bool ok = cls.update_student_score(index, chinese, math, english);
 
     if (ok) {
         std::cout << "Score update succeeded." << std::endl;
@@ -222,4 +161,27 @@ void ClassService::modify_student_score(ClassGroup& cls) {
         std::cout << "Score update failded." << std::endl;
     }
 
+}
+
+
+// Utility function: Safely read a numeric values with input validation
+double ClassService::read_double_safely(const std::string& prompt) {
+    double num;
+    std::cout << prompt;
+    while (!(std::cin >> num)) {
+        std::cin.clear();       
+        std::cin.ignore(1024, '\n');
+        std::cout << "Invalid input, please enter a number: ";
+    }
+    return num;
+}
+int ClassService::read_int_safely(const std::string& prompt) {
+    int num;
+    std::cout << prompt;
+    while (!(std::cin >> num)) {
+        std::cin.clear();       
+        std::cin.ignore(1024, '\n');
+        std::cout << "Invalid input, please enter a number: ";
+    }
+    return num;
 }
