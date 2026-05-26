@@ -10,7 +10,6 @@ void show_menu();
 void pause();
 
 // ===================== 基础设施层 + 表示层（主函数）=====================
-// 【实验标记】feature分支专用注释 - 测试分支隔离
 int main() {
     
     // 1. 创建班级对象（聚合根）
@@ -45,7 +44,11 @@ int main() {
             pause();
             break;
         case 2:
-            ClassService::delete_student_info(class1);
+            ClassService::remove_student_info(class1);
+            pause();
+            break;
+        case 3:
+            ClassService::query_student_info(class1);
             pause();
             break;
         case 9:
@@ -69,6 +72,7 @@ void show_menu() {
     std::cout << std::string(21, '=') << " 学生成绩管理系统 " << std::string(21, '=') << std::endl;
     std::cout << "1. 录入学生信息" << std::endl;
     std::cout << "2. 删除学生信息（根据学号）" << std::endl;
+    std::cout << "3. 查询学生信息（根据学号）" << std::endl;
 
     std::cout << "9. 显示所有学生成绩" << std::endl;
     std::cout << "0. 退出程序" << std::endl;

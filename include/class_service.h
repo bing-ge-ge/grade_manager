@@ -13,5 +13,8 @@ public:
     static void input_student_info(ClassGroup& cls);
 
     // Delete student information by student ID
-    static void delete_student_info(ClassGroup& cls);
+    static void remove_student_info(ClassGroup& cls);
+
+    // Find student information by student ID
+    static void query_student_info(ClassGroup& cls);
 };

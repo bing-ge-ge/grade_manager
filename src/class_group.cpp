@@ -21,3 +21,12 @@ bool ClassGroup::delete_student_info(int student_id) {
     }
     return false;
 }
+
+int ClassGroup::find_student_info(int student_id) const {
+    for (int i = 0;i < students.size();++i) {
+        if (students[i].get_id() == student_id) {
+            return i;       // 找到，返回小标 i
+        }
+    }
+    return -1;          // no find
+}

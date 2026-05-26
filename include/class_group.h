@@ -17,4 +17,7 @@ public:
 
     // Delete student information by student ID
     bool delete_student_info(int student_id);
+
+    // Find student information by student ID
+    int find_student_info(int student_id) const;
 };

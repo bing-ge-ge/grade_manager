@@ -120,7 +120,7 @@ void ClassService::input_student_info(ClassGroup& cls) {
     std::cout << "学生信息录入成功！" << std::endl;
 }
 
-void ClassService::delete_student_info(ClassGroup& cls) {
+void ClassService::remove_student_info(ClassGroup& cls) {
     if (cls.get_students().empty()) {
         std::cout << "当前暂无学生数据，无法删除！" << std::endl;
         return;
@@ -141,5 +141,31 @@ void ClassService::delete_student_info(ClassGroup& cls) {
     }
     else {
         std::cout << "未找到该学号学生，删除失败！" << std::endl;
+    }
+}
+
+void ClassService::query_student_info(ClassGroup& cls) {
+    if (cls.get_students().empty()) {
+        std::cout << "当前暂无学生数据！" << std::endl;
+        return;
+    }
+
+    int query_id;
+    std::cout << "请输入要查询学生的学号：";
+    while (!(std::cin >> query_id)) {
+        std::cin.clear();       // 清除错误的状态标记
+        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
+        std::cout << "输入无效，请输入数字学号：";
+    }
+
+    int index = cls.find_student_info(query_id);
+
+    if (index == -1) {
+        std::cout << "未找到该学生！" << std::endl;
+    } else {
+        // 通过下标获取学生并打印
+        const Student& stu = cls.get_students()[index];
+        print_header();
+        print_one_students(stu);
     }
 }
