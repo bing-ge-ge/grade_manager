@@ -16,5 +16,5 @@ public:
     void clear_all();
 
     // Delete student information by student ID
-    bool dalete_student_info(int student_id);
+    bool delete_student_info(int student_id);
 };

@@ -77,7 +77,7 @@ std::string double_to_str(double num) {
 }
 
 
-bool ClassService::input_student_info(ClassGroup& cls) {
+void ClassService::input_student_info(ClassGroup& cls) {
     int id;
     std::string name;
     double chinese = 0.0, math = 0.0, english = 0.0;
@@ -117,5 +117,29 @@ bool ClassService::input_student_info(ClassGroup& cls) {
     Student stu = { id,name,Score(chinese,math,english) };
     cls.add_student(stu);       // 录入学生信息，同步添加到班级中
 
-    return true;
+    std::cout << "学生信息录入成功！" << std::endl;
+}
+
+void ClassService::delete_student_info(ClassGroup& cls) {
+    if (cls.get_students().empty()) {
+        std::cout << "当前暂无学生数据，无法删除！" << std::endl;
+        return;
+    }
+
+    int del_id;
+    std::cout << "请输入要删除学生的学号：";
+    while (!(std::cin >> del_id)) {
+        std::cin.clear();       // 清除错误的状态标记
+        std::cin.ignore(1024, '\n');        // 清空缓冲区直到换行
+        std::cout << "输入无效，请输入数字学号：";
+    }
+
+    bool ret = cls.delete_student_info(del_id);
+
+    if (ret) {
+        std::cout << "学号 " << del_id << " 的学生已删除！" << std::endl;
+    }
+    else {
+        std::cout << "未找到该学号学生，删除失败！" << std::endl;
+    }
 }

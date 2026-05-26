@@ -12,11 +12,7 @@ void ClassGroup::clear_all() {
     students.clear();
 }
 
-bool ClassGroup::dalete_student_info(int student_id) {
-    if (students.empty()) {
-        return false;
-    }
-
+bool ClassGroup::delete_student_info(int student_id) {
     for (auto it = students.begin();it != students.end();++it) {
         if (it->get_id() == student_id) {
             students.erase(it);

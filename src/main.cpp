@@ -41,14 +41,13 @@ int main() {
             std::cout << "程序退出！" << std::endl;
             return 0;
         case 1:
-            bool ok = ClassService::input_student_info(class1);
-            if (ok) {
-                std::cout << "Student added successfully." << std::endl;
-            }
+            ClassService::input_student_info(class1);
             pause();
             break;
         case 2:
-            
+            ClassService::delete_student_info(class1);
+            pause();
+            break;
         case 9:
             ClassService::print_all_students(class1);
             pause();
