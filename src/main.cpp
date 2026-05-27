@@ -55,6 +55,10 @@ int main() {
             ClassService::modify_student_score(class1);
             pause();
             break;
+        case 5:
+            ClassService::sort_by_total(class1);
+            pause();
+            break;
         case 9:
             ClassService::print_all_students(class1);
             pause();
@@ -78,6 +82,7 @@ void show_menu() {
     std::cout << "2. 删除学生信息（根据学号）" << std::endl;
     std::cout << "3. 查询学生信息（根据学号）" << std::endl;
     std::cout << "4. 修改学生成绩（根据学号）" << std::endl;
+    std::cout << "5. 排序学生成绩（根据总分）" << std::endl;
 
     std::cout << "9. 显示所有学生成绩" << std::endl;
     std::cout << "0. 退出程序" << std::endl;

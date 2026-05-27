@@ -11,6 +11,7 @@ public:
     void add_student(const Student& student);
 
     const std::vector<Student>& get_students() const;
+    std::vector<Student>& get_students();
 
     // clear all studnets
     void clear_all();

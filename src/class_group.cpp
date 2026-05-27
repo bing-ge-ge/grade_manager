@@ -7,6 +7,9 @@ void ClassGroup::add_student(const Student& student) {
 const std::vector<Student>& ClassGroup::get_students() const {
     return students;
 }
+std::vector<Student>& ClassGroup::get_students() {
+    return students;
+}
 
 void ClassGroup::clear_all() {
     students.clear();

@@ -3,6 +3,7 @@
 #include<iomanip>
 #include<string>
 #include<sstream>
+#include<algorithm>
 
 static std::string double_to_str(double num);
 
@@ -169,6 +170,20 @@ void ClassService::modify_student_score(ClassGroup& cls) {
     }
 
 }
+
+// Sort students by total score in descending order
+void ClassService::sort_by_total(ClassGroup& cls) {
+    auto& students = cls.get_students();
+
+    std::sort(students.begin(), students.end(),
+        [](const Student& a, const Student& b) {
+            return a.calculate_student_sum() > b.calculate_student_sum();
+        });
+
+    std::cout << "\nDescending sort complement.\n";
+    print_all_students(cls);
+}
+
 
 
 // Utility function: Safely read a numeric values with input validation
