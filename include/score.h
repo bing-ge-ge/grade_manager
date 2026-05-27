@@ -16,6 +16,6 @@ public:
     double get_math() const;
     double get_english() const;
 
-    double get_total() const;
-    double get_avg() const;
+    double calculate_total() const;
+    double calculate_avg() const;
 };

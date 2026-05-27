@@ -14,11 +14,12 @@ double Score::get_math() const {
 double Score::get_english() const {
     return english;
 }
+// Calculate total score
 
-double Score::get_total() const {
+double Score::calculate_total() const {
     return chinese + math + english;
 }
 
-double Score::get_avg() const {
-    return get_total() / 3.0;
+double Score::calculate_avg() const {
+    return calculate_total() / 3.0;
 }

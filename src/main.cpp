@@ -73,7 +73,7 @@ int main() {
 
 // 菜单函数实现
 void show_menu() {
-    std::cout << std::string(21, '=') << " 学生成绩管理系统 " << std::string(21, '=') << std::endl;
+    std::cout << std::string(33, '=') << " 学生成绩管理系统 " << std::string(33, '=') << std::endl;
     std::cout << "1. 录入学生信息" << std::endl;
     std::cout << "2. 删除学生信息（根据学号）" << std::endl;
     std::cout << "3. 查询学生信息（根据学号）" << std::endl;
@@ -81,7 +81,7 @@ void show_menu() {
 
     std::cout << "9. 显示所有学生成绩" << std::endl;
     std::cout << "0. 退出程序" << std::endl;
-    std::cout << std::string(60, '=') << std::endl;
+    std::cout << std::string(84, '=') << std::endl;
     std::cout << "请输入操作数字：";
 }
 

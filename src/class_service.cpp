@@ -39,7 +39,10 @@ void ClassService::print_header() {
         << pad("姓名", 12)
         << pad("语文", 12)
         << pad("数学", 12)
-        << pad("英语", 12) << std::endl;
+        << pad("英语", 12)
+        << pad("平均分",12)
+        << pad("总分",12)
+        << std::endl;
 }
 
 void ClassService::print_one_students(const Student& stu) {
@@ -49,23 +52,27 @@ void ClassService::print_one_students(const Student& stu) {
     std::string chinese = double_to_str(s.get_chinese());
     std::string math = double_to_str(s.get_math());
     std::string english = double_to_str(s.get_english());
+    std::string stu_average = double_to_str(stu.calculate_student_avg());
+    std::string stu_sum = double_to_str(stu.calculate_student_sum());
 
     std::cout << pad(id, 12)
         << pad(name, 12)
         << pad(chinese, 12)
         << pad(math, 12)
-        << pad(english, 12) << std::endl;    
+        << pad(english, 12)
+        << pad(stu_average, 12)
+        << pad(stu_sum, 12) << std::endl;
 }
 
 void ClassService::print_all_students(const ClassGroup& cls) {
-    std::cout << std::string(25, '=') << " 学生成绩 " << std::string(25, '=') << std::endl;
+    std::cout << std::string(37, '=') << " 学生成绩 " << std::string(37, '=') << std::endl;
     
     ClassService::print_header();
-    std::cout <<std::string(60,'-') << std::endl;
+    std::cout <<std::string(84,'-') << std::endl;
     for (const auto& s : cls.get_students()) {
         ClassService::print_one_students(s);
     }
-    std::cout <<std::string(60,'-') << std::endl;
+    std::cout <<std::string(84,'-') << std::endl;
 }
 
 // 工具函数实现

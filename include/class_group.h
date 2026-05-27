@@ -5,14 +5,14 @@
 
 class ClassGroup {
 private:
-    std::vector<Student> students;      // 学生集合
+    std::vector<Student> students;      // students array
 
 public:
     void add_student(const Student& student);
 
     const std::vector<Student>& get_students() const;
 
-    // 清空班级内学生
+    // clear all studnets
     void clear_all();
 
     // Delete student information by student ID

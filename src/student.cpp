@@ -27,3 +27,13 @@ std::string Student::get_name() const {
 Score Student::get_score() const {
     return score;
 }
+
+// Calculate the total student score by calling the totla calculation function from Score class
+double Student::calculate_student_sum()const {
+    return score.calculate_total();
+}
+
+// Calculates the student's average score by calling the average calculation function from the Score class.
+double Student::calculate_student_avg()const {
+    return score.calculate_avg();
+}
