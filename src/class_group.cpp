@@ -2,6 +2,9 @@
 
 void ClassGroup::add_student(const Student& student) {
     students.push_back(student);
+    // The new element is at the end, so its index is size()-1
+    size_t idx = students.size() - 1;
+    id_index[student.get_id()] = idx;
 }
 
 const std::vector<Student>& ClassGroup::get_students() const {
