@@ -29,10 +29,9 @@ bool ClassGroup::delete_student_info(int student_id) {
 }
 
 int ClassGroup::find_student_info(int student_id) const {
-    for (int i = 0;i < students.size();++i) {
-        if (students[i].get_id() == student_id) {
-            return i;       // 找到，返回小标 i
-        }
+    auto it = id_index.find(student_id);
+    if (it != id_index.end()) {
+        return static_cast<int>(it->second);
     }
     return -1;          // no find
 }
