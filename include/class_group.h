@@ -1,12 +1,14 @@
 // 班级聚合根（DDD：聚合根，管理学生集合）
 #pragma once
 #include<vector>
+#include<unordered_map>
 #include "../include/student.h"
 
 class ClassGroup {
 private:
     std::vector<Student> students;      // students array
-
+    // Add ID -> vector Subscript Index
+    std::unordered_map<int, size_t> id_index;
 public:
     void add_student(const Student& student);
 
