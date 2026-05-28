@@ -114,6 +114,7 @@ void ClassService::remove_student_info(ClassGroup& cls) {
     bool ret = cls.delete_student_info(del_id);
 
     if (ret) {
+        cls.rebuild_index();
         std::cout << "学号 " << del_id << " 的学生已删除！" << std::endl;
     }
     else {
