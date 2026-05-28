@@ -7,6 +7,14 @@ void ClassGroup::add_student(const Student& student) {
     id_index[student.get_id()] = idx;
 }
 
+    // Rebuild the student vector index
+void ClassGroup::rebuild_index() {
+    id_index.clear();
+    for (size_t i = 0;i < students.size();++i) {
+        id_index[students[i].get_id()] = i;
+    }
+}
+
 const std::vector<Student>& ClassGroup::get_students() const {
     return students;
 }

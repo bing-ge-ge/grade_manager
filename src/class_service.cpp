@@ -179,7 +179,8 @@ void ClassService::sort_by_total(ClassGroup& cls) {
         [](const Student& a, const Student& b) {
             return a.calculate_student_sum() > b.calculate_student_sum();
         });
-
+    // Rebuild index after sorting
+    cls.rebuild_index();
     std::cout << "\nDescending sort complement.\n";
     print_all_students(cls);
 }

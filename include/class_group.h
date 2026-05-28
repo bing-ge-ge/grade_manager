@@ -9,7 +9,11 @@ private:
     std::vector<Student> students;      // students array
     // Add ID -> vector Subscript Index
     std::unordered_map<int, size_t> id_index;
+
 public:
+    // Rebuild the student vector index
+    void rebuild_index();
+    
     void add_student(const Student& student);
 
     const std::vector<Student>& get_students() const;
