@@ -14,7 +14,7 @@ int main() {
     
     // 1. 创建班级对象（聚合根）
     ClassGroup class1;
-    std::string filename = "group.txt";
+    std::string filename = "../data/group.txt";
     FileService::load_from_file(class1, filename);
 
     while (true) {
