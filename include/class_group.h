@@ -30,4 +30,7 @@ public:
 
     // Update student score by student ID
     bool update_student_score(int index, double chinese, double math, double english);
+
+    std::vector<char> serialize_all() const;
+    void deserialize_all(const std::vector<char>& buf);
 };

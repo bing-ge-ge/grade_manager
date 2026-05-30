@@ -54,3 +54,23 @@ bool ClassGroup::update_student_score(int index, double chinese, double math, do
 
     return true;
 }
+
+std::vector<char> ClassGroup::serialize_all() const {
+    std::vector<char> buffer;
+
+    for (const auto& stu : students) {
+        const char* p = (const char*)&stu;
+        buffer.insert(buffer.end(), p, p + sizeof(Student));
+    }
+
+    return buffer;
+}
+void ClassGroup::deserialize_all(const std::vector<char>& buf) {
+    students.clear();
+
+    for (size_t i = 0;i < buf.size();i += sizeof(Student)) {
+        Student stu;
+        memcpy(&stu, &buf[i], sizeof(Student));
+        students.push_back(stu);
+    }
+}

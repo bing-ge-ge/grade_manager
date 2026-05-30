@@ -3,24 +3,17 @@
 #include<iostream>
 #include<stdexcept>
 
-bool FileService::save_to_file(const ClassGroup& class_group, const std::string& filename) {
+bool FileService::save_class_group(const ClassGroup& group, const std::string& filename) {
     try {
-        std::ofstream outfile(filename);
-        if (!outfile.is_open()) {
+        std::ofstream ofs(filename,std::ios::binary);
+        if (!ofs) {
             std::cout << "Cannot open the file! " << filename << std::endl;
             return false;
         }
 
-        const auto& students = class_group.get_students();
-        for (const auto& stu : students) {
-            outfile << stu.get_id() << " "
-                << stu.get_name() << " "
-                << stu.get_score().get_chinese() << " "
-                << stu.get_score().get_math() << " "
-                << stu.get_score().get_english() << " " << std::endl;
-        }
+        std::vector<char> buffer = group.serialize_all();
+        ofs.write(buffer.data(), buffer.size());
 
-        outfile.close();
         return true;    
     }
     catch (...) {
@@ -29,26 +22,22 @@ bool FileService::save_to_file(const ClassGroup& class_group, const std::string&
     }
 }
 
-bool FileService::load_from_file(ClassGroup& class_group, const std::string& filename) {
+bool FileService::load_class_group(ClassGroup& group, const std::string& filename) {
     try {
-        std::ifstream infile(filename);
-        if (!infile.is_open()) {
+        std::ifstream ifs(filename,std::ios::binary);
+        if (!ifs) {
             std::cout << "Cannot open the file! " << filename << std::endl;
             return false;
         }
 
-        class_group.clear_all();
+        ifs.seekg(0, std::ios::end);
+        size_t file_size = ifs.tellg();
+        ifs.seekg(0, std::ios::beg);
 
-        int id;
-        std::string name;
-        double chinese, math, english;
-        while (infile >> id >> name >> chinese >> math >> english) {
-            Score score(chinese, math, english);
-            Student stu(id, name, score);
-            class_group.add_student(stu);
-        }
+        std::vector<char> buffer(file_size);
+        ifs.read(buffer.data(), file_size);
 
-        infile.close();
+        group.deserialize_all(buffer);
         return true;
     }
     catch (...) {

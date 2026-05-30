@@ -14,8 +14,8 @@ int main() {
     
     // 1. 创建班级对象（聚合根）
     ClassGroup class1;
-    std::string filename = "../data/group.txt";
-    FileService::load_from_file(class1, filename);
+    std::string filename = "../data/group.bin";
+    FileService::load_class_group(class1, filename);
 
     while (true) {
         system("cls");      // 清屏
@@ -36,7 +36,7 @@ int main() {
 
         switch (choice) {
         case 0:
-            FileService::save_to_file(class1, filename);
+            FileService::save_class_group(class1, filename);
             std::cout << "程序退出！" << std::endl;
             return 0;
         case 1:

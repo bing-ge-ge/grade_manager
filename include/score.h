@@ -1,7 +1,7 @@
 #pragma once
 
 // ===================== 领域层（DDD核心：业务实体/值对象）=====================
-
+#pragma pack(push,1)
 class Score {
 public:
     
@@ -19,3 +19,4 @@ public:
     double calculate_total() const;
     double calculate_avg() const;
 };
+#pragma pack(pop)

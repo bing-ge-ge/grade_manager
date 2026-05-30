@@ -4,6 +4,6 @@
 
 class FileService {
 public:
-    static bool save_to_file(const ClassGroup& class_group, const std::string& filename);
-    static bool load_from_file(ClassGroup& class_group, const std::string& filename);
+    static bool save_class_group(const ClassGroup& group, const std::string& filename);
+    static bool load_class_group(ClassGroup& group, const std::string& filename);
 };

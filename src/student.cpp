@@ -1,10 +1,16 @@
 #include<iostream>
+#include<cstring>
 #include "../include/student.h"
 
-Student::Student(int id, std::string name, Score score)
-    :id(id), name(name), score(score) {
+Student::Student(int id,const std::string& name,const Score& score)
+    :id(id), score(score) {
+    // safe copy: most 19 world,end is '\0'
+    strncpy(this->name, name.c_str(), sizeof(this->name) - 1);
+    this->name[sizeof(this->name) - 1] = '\0';
 }
-Student::Student() :Student(0, "", Score()) {}
+Student::Student() :id(0),score() {
+    memset(name, 0, sizeof(name));
+}
 
 void Student::set_chinese(double c) {
     score.chinese = c;
@@ -21,7 +27,7 @@ int Student::get_id() const {
 }
 
 std::string Student::get_name() const {
-    return name;
+    return std::string(name);
 }
 
 Score Student::get_score() const {
