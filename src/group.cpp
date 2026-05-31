@@ -1,6 +1,6 @@
-#include "../include/class_group.h"
+#include "../include/group.h"
 
-void ClassGroup::add_student(const Student& student) {
+void Group::add_student(const Student& student) {
     students.push_back(student);
     // The new element is at the end, so its index is size()-1
     size_t idx = students.size() - 1;
@@ -8,25 +8,25 @@ void ClassGroup::add_student(const Student& student) {
 }
 
     // Rebuild the student vector index
-void ClassGroup::rebuild_index() {
+void Group::rebuild_index() {
     id_index.clear();
     for (size_t i = 0;i < students.size();++i) {
         id_index[students[i].get_id()] = i;
     }
 }
 
-const std::vector<Student>& ClassGroup::get_students() const {
+const std::vector<Student>& Group::get_students() const {
     return students;
 }
-std::vector<Student>& ClassGroup::get_students() {
+std::vector<Student>& Group::get_students() {
     return students;
 }
 
-void ClassGroup::clear_all() {
+void Group::clear_all() {
     students.clear();
 }
 
-bool ClassGroup::delete_student_info(int student_id) {
+bool Group::delete_student_info(int student_id) {
     for (auto it = students.begin();it != students.end();++it) {
         if (it->get_id() == student_id) {
             students.erase(it);
@@ -36,7 +36,7 @@ bool ClassGroup::delete_student_info(int student_id) {
     return false;
 }
 
-int ClassGroup::find_student_info(int student_id) const {
+int Group::find_student_info(int student_id) const {
     auto it = id_index.find(student_id);
     if (it != id_index.end()) {
         return static_cast<int>(it->second);
@@ -44,7 +44,7 @@ int ClassGroup::find_student_info(int student_id) const {
     return -1;          // no find
 }
 
-bool ClassGroup::update_student_score(int index, double chinese, double math, double english) {
+bool Group::update_student_score(int index, double chinese, double math, double english) {
     if (index<0 || index>students.size()) {
         return false;
     }
@@ -55,7 +55,7 @@ bool ClassGroup::update_student_score(int index, double chinese, double math, do
     return true;
 }
 
-std::vector<char> ClassGroup::serialize_all() const {
+std::vector<char> Group::serialize_all() const {
     std::vector<char> buffer;
 
     for (const auto& stu : students) {
@@ -65,7 +65,7 @@ std::vector<char> ClassGroup::serialize_all() const {
 
     return buffer;
 }
-void ClassGroup::deserialize_all(const std::vector<char>& buf) {
+void Group::deserialize_all(const std::vector<char>& buf) {
     students.clear();
 
     for (size_t i = 0;i < buf.size();i += sizeof(Student)) {

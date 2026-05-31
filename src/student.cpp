@@ -5,7 +5,7 @@
 Student::Student(int id,const std::string& name,const Score& score)
     :id(id), score(score) {
     // safe copy: most 19 world,end is '\0'
-    strncpy(this->name, name.c_str(), sizeof(this->name) - 1);
+    strncpy_s(this->name, name.c_str(), sizeof(this->name) - 1);
     this->name[sizeof(this->name) - 1] = '\0';
 }
 Student::Student() :id(0),score() {

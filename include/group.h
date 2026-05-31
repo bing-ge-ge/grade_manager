@@ -4,7 +4,7 @@
 #include<unordered_map>
 #include "../include/student.h"
 
-class ClassGroup {
+class Group {
 private:
     std::vector<Student> students;      // students array
     // Add ID -> vector Subscript Index

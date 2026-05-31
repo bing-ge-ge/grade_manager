@@ -1,4 +1,4 @@
-#include "../include/class_service.h"
+#include "../include/biz_service.h"
 #include<iostream>
 #include<iomanip>
 #include<string>
@@ -7,7 +7,7 @@
 
 static std::string double_to_str(double num);
 
-std::string ClassService::pad(const std::string& s, int width) {
+std::string Biz::pad(const std::string& s, int width) {
     int len = 0;
 
     for (int i = 0; i < s.size();) {
@@ -35,7 +35,7 @@ std::string ClassService::pad(const std::string& s, int width) {
     return s + std::string(pad_spaces, ' ');
 }
 // 打印表头
-void ClassService::print_header() {
+void Biz::print_header() {
     std::cout << pad("学号", 12)
         << pad("姓名", 12)
         << pad("语文", 12)
@@ -46,7 +46,7 @@ void ClassService::print_header() {
         << std::endl;
 }
 
-void ClassService::print_one_students(const Student& stu) {
+void Biz::print_one_students(const Student& stu) {
     Score s = stu.get_score();
     std::string id = std::to_string(stu.get_id());
     std::string name = stu.get_name();
@@ -65,13 +65,13 @@ void ClassService::print_one_students(const Student& stu) {
         << pad(stu_sum, 12) << std::endl;
 }
 
-void ClassService::print_all_students(const ClassGroup& cls) {
+void Biz::print_all_students(const Group& cls) {
     std::cout << std::string(37, '=') << " 学生成绩 " << std::string(37, '=') << std::endl;
     
-    ClassService::print_header();
+    Biz::print_header();
     std::cout <<std::string(84,'-') << std::endl;
     for (const auto& s : cls.get_students()) {
-        ClassService::print_one_students(s);
+        Biz::print_one_students(s);
     }
     std::cout <<std::string(84,'-') << std::endl;
 }
@@ -85,7 +85,7 @@ std::string double_to_str(double num) {
 }
 
 
-void ClassService::input_student_info(ClassGroup& cls) {
+void Biz::input_student_info(Group& cls) {
     int id = read_int_safely("Pleae enter student ID:");
 
     std::string name;
@@ -103,7 +103,7 @@ void ClassService::input_student_info(ClassGroup& cls) {
     std::cout << "学生信息录入成功！" << std::endl;
 }
 
-void ClassService::remove_student_info(ClassGroup& cls) {
+void Biz::remove_student_info(Group& cls) {
     if (cls.get_students().empty()) {
         std::cout << "当前暂无学生数据，无法删除！" << std::endl;
         return;
@@ -122,7 +122,7 @@ void ClassService::remove_student_info(ClassGroup& cls) {
     }
 }
 
-void ClassService::query_student_info(ClassGroup& cls) {
+void Biz::query_student_info(Group& cls) {
     if (cls.get_students().empty()) {
         std::cout << "当前暂无学生数据！" << std::endl;
         return;
@@ -142,7 +142,7 @@ void ClassService::query_student_info(ClassGroup& cls) {
     }
 }
 
-void ClassService::modify_student_score(ClassGroup& cls) {
+void Biz::modify_student_score(Group& cls) {
     if (cls.get_students().empty()) {
         std::cout << "暂无学生数据！" << std::endl;
         return;
@@ -173,7 +173,7 @@ void ClassService::modify_student_score(ClassGroup& cls) {
 }
 
 // Sort students by total score in descending order
-void ClassService::sort_by_total(ClassGroup& cls) {
+void Biz::sort_by_total(Group& cls) {
     auto& students = cls.get_students();
 
     std::sort(students.begin(), students.end(),
@@ -189,7 +189,7 @@ void ClassService::sort_by_total(ClassGroup& cls) {
 
 
 // Utility function: Safely read a numeric values with input validation
-double ClassService::read_double_safely(const std::string& prompt) {
+double Biz::read_double_safely(const std::string& prompt) {
     double num;
     std::cout << prompt;
     while (!(std::cin >> num)) {
@@ -199,7 +199,7 @@ double ClassService::read_double_safely(const std::string& prompt) {
     }
     return num;
 }
-int ClassService::read_int_safely(const std::string& prompt) {
+int Biz::read_int_safely(const std::string& prompt) {
     int num;
     std::cout << prompt;
     while (!(std::cin >> num)) {

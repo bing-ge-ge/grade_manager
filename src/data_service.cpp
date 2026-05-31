@@ -1,9 +1,9 @@
-#include "../include/file_service.h"
+#include "../include/data_service.h"
 #include<fstream>
 #include<iostream>
 #include<stdexcept>
 
-bool FileService::save_class_group(const ClassGroup& group, const std::string& filename) {
+bool Data::save_class_group(const Group& group, const std::string& filename) {
     try {
         std::ofstream ofs(filename,std::ios::binary);
         if (!ofs) {
@@ -22,7 +22,7 @@ bool FileService::save_class_group(const ClassGroup& group, const std::string& f
     }
 }
 
-bool FileService::load_class_group(ClassGroup& group, const std::string& filename) {
+bool Data::load_class_group(Group& group, const std::string& filename) {
     try {
         std::ifstream ifs(filename,std::ios::binary);
         if (!ifs) {

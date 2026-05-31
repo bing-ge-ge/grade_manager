@@ -3,17 +3,17 @@
 #include <string>
 #include<cstdlib>
 
-#include "../include/class_service.h"
-#include "../include/file_service.h"
-#include "../include/ui.h"
+#include "../include/biz_service.h"
+#include "../include/data_service.h"
+#include "../include/ui_service.h"
 
 // ===================== 基础设施层 + 表示层（主函数）=====================
 int main() {
     
     // 1. 创建班级对象（聚合根）
-    ClassGroup class1;
+    Group class1;
     std::string filename = "../data/group.bin";
-    FileService::load_class_group(class1, filename);
+    Data::load_class_group(class1, filename);
 
     while (true) {
         UI::clear();
@@ -34,31 +34,31 @@ int main() {
 
         switch (choice) {
         case 0:
-            FileService::save_class_group(class1, filename);
+            Data::save_class_group(class1, filename);
             UI::info("Exit Program");
             return 0;
         case 1:
-            ClassService::input_student_info(class1);
+            Biz::input_student_info(class1);
             UI::pause();
             break;
         case 2:
-            ClassService::remove_student_info(class1);
+            Biz::remove_student_info(class1);
             UI::pause();
             break;
         case 3:
-            ClassService::query_student_info(class1);
+            Biz::query_student_info(class1);
             UI::pause();
             break;
         case 4:
-            ClassService::modify_student_score(class1);
+            Biz::modify_student_score(class1);
             UI::pause();
             break;
         case 5:
-            ClassService::sort_by_total(class1);
+            Biz::sort_by_total(class1);
             UI::pause();
             break;
         case 9:
-            ClassService::print_all_students(class1);
+            Biz::print_all_students(class1);
             UI::pause();
             break;
         default:
