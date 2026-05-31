@@ -25,7 +25,7 @@ int main() {
             std::cin.clear();
             std::cin.ignore(1024, '\n');
 
-            UI::info("\n输入无效,请输入数字选项!");
+            UI::info("\nInvalid input. Please enter a number option!");
             UI::pause();
 
             UI::clear();
@@ -62,7 +62,7 @@ int main() {
             UI::pause();
             break;
         default:
-            UI::error("invalid Operand!");
+            UI::error("Invalid Operand!");
             UI::pause();
             break;
         }
