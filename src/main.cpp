@@ -25,7 +25,7 @@ int main() {
             std::cin.clear();
             std::cin.ignore(1024, '\n');
 
-            std::cout << "\n输入无效,请输入数字选项!";
+            UI::info("\n输入无效,请输入数字选项!");
             UI::pause();
 
             UI::clear();
@@ -35,7 +35,7 @@ int main() {
         switch (choice) {
         case 0:
             FileService::save_class_group(class1, filename);
-            std::cout << "程序退出！" << std::endl;
+            UI::info("Exit Program");
             return 0;
         case 1:
             ClassService::input_student_info(class1);
@@ -62,7 +62,7 @@ int main() {
             UI::pause();
             break;
         default:
-            std::cout << "操作数无效！" << std::endl;
+            UI::error("invalid Operand!");
             UI::pause();
             break;
         }

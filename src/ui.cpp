@@ -1,6 +1,7 @@
 #include "../include/ui.h"
 #include<iostream>
 #include<cstdlib>
+#include<string>
 
 // 清屏
 void UI::clear() {
@@ -29,4 +30,16 @@ void UI::pause() {
     std::cout << "\n按任意键继续……" << std::endl;
     std::cin.ignore(1024, '\n');
     std::cin.get();
+}
+
+void UI::info(const std::string& msg) {
+    std::cout << "Info: " << msg << std::endl;
+}
+
+void UI::error(const std::string& msg) {
+    std::cout << "Error: " << msg << std::endl;
+}
+
+void UI::tip(const std::string& msg) {
+    std::cout << "Tip: " << msg << std::endl;
 }
