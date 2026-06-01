@@ -1,7 +1,9 @@
 // ===================== 应用层（DDD：应用服务，协调业务）=====================
 #pragma once
 
-#include "../include/group.h"
+#include<string>
+
+class Group;
 
 class Biz {
 public:

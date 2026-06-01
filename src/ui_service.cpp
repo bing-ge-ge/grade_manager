@@ -1,8 +1,11 @@
-#include "../include/ui_service.h"
+#include "ui_service.h"
 #include<iostream>
 #include<cstdlib>
 #include<string>
 #include<iomanip>
+
+#include "group.h"
+#include "student.h"
 
 static std::string double_to_str(double num);
 
@@ -67,7 +70,6 @@ std::string UI::pad(const std::string& s, int width) {
             i += 1;
         }
     }
-
 
     int pad_spaces = width - len;
     if (pad_spaces < 0) {

@@ -1,7 +1,11 @@
-#include "../include/data_service.h"
+#include "data_service.h"
+
 #include<fstream>
 #include<iostream>
 #include<stdexcept>
+#include<vector>
+
+#include "group.h"
 
 bool Data::save_class_group(const Group& group, const std::string& filename) {
     try {

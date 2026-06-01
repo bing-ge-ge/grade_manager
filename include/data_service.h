@@ -1,6 +1,8 @@
 #pragma once
-#include "../include/group.h"
+
 #include<fstream>
+
+class Group;
 
 class Data {
 public:

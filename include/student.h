@@ -1,7 +1,9 @@
 #pragma once
+
+#include "score.h"
+
 #include<string>
 
-#include "../include/score.h"
 #pragma pack(push,1)
 class Student {
 private:

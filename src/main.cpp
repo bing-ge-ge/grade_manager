@@ -3,9 +3,10 @@
 #include <string>
 #include<cstdlib>
 
-#include "../include/biz_service.h"
-#include "../include/data_service.h"
-#include "../include/ui_service.h"
+#include "biz_service.h"
+#include "data_service.h"
+#include "ui_service.h"
+#include "group.h"
 
 // ===================== 基础设施层 + 表示层（主函数）=====================
 int main() {
@@ -58,7 +59,7 @@ int main() {
             UI::pause();
             break;
         case 9:
-            Biz::print_all_students(class1);
+            UI::print_all_students(class1);
             UI::pause();
             break;
         default:

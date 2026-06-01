@@ -1,8 +1,10 @@
-// 班级聚合根（DDD：聚合根，管理学生集合）
+// 实体-班级聚合根
 #pragma once
+
+#include "student.h"
+
 #include<vector>
 #include<unordered_map>
-#include "../include/student.h"
 
 class Group {
 private:

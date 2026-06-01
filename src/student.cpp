@@ -1,6 +1,8 @@
+#include "student.h"
+
 #include<iostream>
 #include<cstring>
-#include "../include/student.h"
+#include<string>
 
 Student::Student(int id,const std::string& name,const Score& score)
     :id(id), score(score) {

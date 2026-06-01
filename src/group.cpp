@@ -1,4 +1,7 @@
-#include "../include/group.h"
+#include "group.h"
+
+#include<vector>
+#include<unordered_map>
 
 void Group::add_student(const Student& student) {
     students.push_back(student);

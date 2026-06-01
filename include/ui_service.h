@@ -1,7 +1,10 @@
 #pragma once
-#include<string>
 
-#include "group.h"
+#include<string>
+#include<sstream>
+
+class Group;
+class Student;
 
 class UI {
 public:
