@@ -1,89 +1,13 @@
-#include "../include/biz_service.h"
+#include "biz_service.h"
+
 #include<iostream>
 #include<iomanip>
 #include<string>
 #include<sstream>
 #include<algorithm>
 
-static std::string double_to_str(double num);
-
-std::string Biz::pad(const std::string& s, int width) {
-    int len = 0;
-
-    for (int i = 0; i < s.size();) {
-        unsigned char c = static_cast<unsigned char>(s[i]);
-        if (c >= 0xF0) {       // 4字节字符
-            len += 2;
-            i += 4;
-        } else if (c >= 0xE0) { // 3字节 UTF-8 中文
-            len += 2;
-            i += 3;
-        } else if (c >= 0xC0) { // 2字节
-            len += 2;
-            i += 2;
-        } else {                // 英文/数字 1字节
-            len += 1;
-            i += 1;
-        }
-    }
-
-
-    int pad_spaces = width - len;
-    if (pad_spaces < 0) {
-        pad_spaces = 0;
-    }
-    return s + std::string(pad_spaces, ' ');
-}
-// 打印表头
-void Biz::print_header() {
-    std::cout << pad("学号", 12)
-        << pad("姓名", 12)
-        << pad("语文", 12)
-        << pad("数学", 12)
-        << pad("英语", 12)
-        << pad("平均分",12)
-        << pad("总分",12)
-        << std::endl;
-}
-
-void Biz::print_one_students(const Student& stu) {
-    Score s = stu.get_score();
-    std::string id = std::to_string(stu.get_id());
-    std::string name = stu.get_name();
-    std::string chinese = double_to_str(s.get_chinese());
-    std::string math = double_to_str(s.get_math());
-    std::string english = double_to_str(s.get_english());
-    std::string stu_average = double_to_str(stu.calculate_student_avg());
-    std::string stu_sum = double_to_str(stu.calculate_student_sum());
-
-    std::cout << pad(id, 12)
-        << pad(name, 12)
-        << pad(chinese, 12)
-        << pad(math, 12)
-        << pad(english, 12)
-        << pad(stu_average, 12)
-        << pad(stu_sum, 12) << std::endl;
-}
-
-void Biz::print_all_students(const Group& cls) {
-    std::cout << std::string(37, '=') << " 学生成绩 " << std::string(37, '=') << std::endl;
-    
-    Biz::print_header();
-    std::cout <<std::string(84,'-') << std::endl;
-    for (const auto& s : cls.get_students()) {
-        Biz::print_one_students(s);
-    }
-    std::cout <<std::string(84,'-') << std::endl;
-}
-
-// 工具函数实现
-// double 类型转 string 类型 保留2位小数
-std::string double_to_str(double num) {
-    std::ostringstream oss;
-    oss << std::fixed << std::setprecision(2) << num;
-    return oss.str();
-}
-
+#include "group.h"
+#include "ui_service.h"
 
 void Biz::input_student_info(Group& cls) {
     int id = read_int_safely("Pleae enter student ID:");
@@ -137,8 +61,8 @@ void Biz::query_student_info(Group& cls) {
     } else {
         // 通过下标获取学生并打印
         const Student& stu = cls.get_students()[index];
-        print_header();
-        print_one_students(stu);
+        UI::print_header();
+        UI::print_one_students(stu);
     }
 }
 
@@ -183,7 +107,7 @@ void Biz::sort_by_total(Group& cls) {
     // Rebuild index after sorting
     cls.rebuild_index();
     std::cout << "\nDescending sort complement.\n";
-    print_all_students(cls);
+    UI::print_all_students(cls);
 }
 
 
